@@ -47,8 +47,8 @@ else()
     # ========================================================================
     find_package(SDL2 REQUIRED)
 
-    # Собираем SDL2_bgi как отдельную статическую библиотеку,
-    # чтобы предупреждения внутри неё не попадали под COMPILE_WARNING_AS_ERROR
+    # Build SDL2_bgi as the separate static library to prevent errors due to
+    # warnings caused by the COMPILE_WARNING_AS_ERROR flag
     add_library(sdl2_bgi STATIC
         SDL2_bgi/SDL2_bgi.c
     )

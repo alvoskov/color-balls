@@ -12,9 +12,10 @@
 #include "bgi_nt.h"
 #elif defined(__WATCOMC__) && defined(__DOS__)
 #include "bgi_wat.h"
+#elif defined(USE_XBGI)
+#include "bgi_xbgi.h"
 #else
 #include "bgi_sdl2_bgi.h"
-//#include "bgi_xbgi.h"
 #endif
 
 #define SCREEN_WIDTH 640

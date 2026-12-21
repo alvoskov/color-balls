@@ -93,16 +93,20 @@ void cb_delay_us(unsigned long microseconds)
         int86(0x15, &r, &r);
     #endif
 #else
-    cb_sdl_refresh();
-    unsigned long elapsed = 0;
-    while (elapsed < microseconds) {
-        if (cb_anykeypressed()) {
-            break;
+    #ifdef BGI_SDL2_BGI_H
+        cb_sdl_refresh();
+        unsigned long elapsed = 0;
+        while (elapsed < microseconds) {
+            if (cb_anykeypressed()) {
+                break;
+            }
+            unsigned long step = (microseconds - elapsed > 2000) ? 2000 : (microseconds - elapsed);
+            usleep(step);
+            elapsed += step;
         }
-        unsigned long step = (microseconds - elapsed > 2000) ? 2000 : (microseconds - elapsed);
-        usleep(step);
-        elapsed += step;
-    }
+    #else
+        usleep(microseconds);
+    #endif
 #endif
 }
 

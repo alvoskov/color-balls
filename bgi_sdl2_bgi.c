@@ -141,17 +141,14 @@ int cb_anykeypressed(void)
             continue;
         }
         if (ev.type == SDL_KEYDOWN) {
-            if (ev.key.repeat && (ev.key.keysym.sym == SDLK_UP ||
-                                  ev.key.keysym.sym == SDLK_KP_5 ||
-                                  ev.key.keysym.sym == SDLK_5 ||
-                                  ev.key.keysym.sym == SDLK_SPACE ||
+            if (ev.key.repeat && (ev.key.keysym.sym == SDLK_SPACE ||
                                   ev.key.keysym.sym == SDLK_DOWN ||
                                   ev.key.keysym.sym == SDLK_KP_2 ||
                                   ev.key.keysym.sym == SDLK_RETURN)) {
                 continue;
             }
             int sc = 0;
-            int code = translate_sdl_key(ev.key.keysym, &sc);
+            const int code = translate_sdl_key(ev.key.keysym, &sc);
             if (code >= 0) {
                 // Begin with queued_key (0 for arrows), then pending_scancode (0x4B etc.)
                 queued_key = code;

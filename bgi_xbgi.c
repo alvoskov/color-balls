@@ -2,8 +2,34 @@
 #include <X11/Xlib.h>
 #include <stddef.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <math.h>
 
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
+extern Display *dpy;
+extern GC fill_gc;
+
+static const uint32_t cb_ega_palette[16] = {
+    0x000000, //  0: BLACK
+    0x0000AA, //  1: BLUE
+    0x00AA00, //  2: GREEN
+    0x00AAAA, //  3: CYAN
+    0xAA0000, //  4: RED
+    0xAA00AA, //  5: MAGENTA
+    0xAA5500, //  6: BROWN
+    0xAAAAAA, //  7: LIGHTGRAY
+    0x555555, //  8: DARKGRAY
+    0x5555FF, //  9: LIGHTBLUE
+    0x55FF55, // 10: LIGHTGREEN
+    0x55FFFF, // 11: LIGHTCYAN
+    0xFF5555, // 12: LIGHTRED
+    0xFF55FF, // 13: LIGHTMAGENTA
+    0xFFFF55, // 14: YELLOW
+    0xFFFFFF  // 15: WHITE
+};
 
 static int pending_scancode = 0;
 
@@ -11,6 +37,13 @@ graph_driver_t cb_initgraph(void)
 {
     graph_driver_t drv = {.gdriver = VGA, .gmode = VGAHI, .exitcode = 0};
     initgraph(&drv.gdriver, &drv.gmode, "");
+    if (drv.exitcode == grOk) {
+        // Load "canonical" EGA colors to the 0..15 slots of the rgb_palette table
+        for (int i = 0; i < 16; i++) {
+            const uint32_t rgb = cb_ega_palette[i];
+            setrgbpalette(i, (rgb >> 16) & 0xFF, (rgb >> 8) & 0xFF, rgb & 0xFF);
+        }
+    }
     drv.exitcode = graphresult();
     return drv;
 }
@@ -155,7 +188,7 @@ int cb_rgb(int r, int g, int b)
 
 void cb_bgi_setcolor(int c)
 {
-    if (c >= 16 && c < MAXRGBCOLORS) {
+    if (c >= 0 && c < MAXRGBCOLORS) {
         unsigned long px = rgb_palette[c].pixel_value;
         current_rgb_colour = px;
         fg_rgb_colour = px;
@@ -169,7 +202,7 @@ void cb_bgi_setcolor(int c)
 
 void cb_bgi_setfillstyle(int pattern, int c)
 {
-    if (c >= 16 && c < MAXRGBCOLORS) {
+    if (c >= 0 && c < MAXRGBCOLORS) {
         unsigned long px = rgb_palette[c].pixel_value;
         // Reset the fill pattern (SOLID_FILL etc.)
         setfillstyle(pattern, WHITE);
@@ -181,4 +214,42 @@ void cb_bgi_setfillstyle(int pattern, int c)
         rgb_mode = 0;
         setfillstyle(pattern, c);
     }
+}
+
+#undef ellipse
+
+void cb_bgi_ellipse(int x, int y, int stangle, int endangle, int xradius, int yradius)
+{
+    const int X = x - xradius + VPorigin.x;
+    const int Y = y - yradius + VPorigin.y;
+
+    // Normalize angles to the BGI standard: the arc always goes counterclockwise
+    int span = endangle - stangle;
+    if (span < 0) {
+        span += 360;
+    }
+
+    const int angle1 = stangle * 64;
+    int angle2 = span * 64;
+
+    const double radian1 = (double)stangle * (M_PI / 180.0);
+    const double radian2 = (double)(stangle + span) * (M_PI / 180.0);
+
+    const unsigned int major = (unsigned int)(2 * xradius);
+    const unsigned int minor = (unsigned int)(2 * yradius);
+
+    XDrawArc(dpy, drawable, gc, X, Y, major, minor, angle1, angle2);
+    if (visual_page == active_page) {
+        XDrawArc(dpy, window, gc, X, Y, major, minor, angle1, angle2);
+    }
+
+    last_arc.x = x;
+    last_arc.y = y;
+    last_arc.xstart = x + (int)(xradius * cos(radian1));
+    last_arc.ystart = y - (int)(yradius * sin(radian1));
+    last_arc.xend   = x + (int)(xradius * cos(radian2));
+    last_arc.yend   = y - (int)(yradius * sin(radian2));
+
+    CP.x = last_arc.xend;
+    CP.y = last_arc.yend;
 }
