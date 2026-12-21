@@ -10,7 +10,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
-#include <conio.h>
 #include <time.h>
 
 /**
@@ -500,7 +499,7 @@ static int select_level(void)
     const int key = cb_readkey();
     if (key == CB_KEY_ESC) {
         return -1;
-    } else if (key >= '0' && key < '9') {
+    } else if (key >= '0' && key <= '9') {
         return (key - '0') + 1; // '0' -> 1, 9 -> 10
     } else {
         return 1;

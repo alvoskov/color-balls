@@ -5,8 +5,8 @@ the original 1992 DOS game CBalls by I. Karpukhin / The Elite Crew. The original
 executable was reverse-engineered to reconstruct its game logic and recover
 a compilable source code representation. The reconstructed code is not the
 original source code and may differ substantially in its internal structure.
-It can be compiled for the Windows and DOS32 platforms using either MinGW or
-Open Watcom compilers.
+It can be compiled for the Windows, DOS32 and GNU/Linux platforms using MinGW,
+Open Watcom or GCC compilers.
 
 This non-commercial project aims to preserve the original game's graphics,
 mechanics and spirit while making it playable on modern systems.
@@ -26,6 +26,7 @@ cballs.exe real mode executable:
    DOS real mode but was too fast even on Pentium I.
 6. Refactoring of the obtained draft with adaptation to the modern (and not
    so modern) platforms, addition of extra logic, writing up a documentation.
+7. Writing stubs for GNU/Linux, i.e. SDL2_bgi and libXbgi libraries.
 
 The next extensions and changes were made:
 
@@ -57,6 +58,8 @@ The project consists of three parts:
    the Unlicense license conditions.
 3. OpenBGI library (openbgi directory) by Daniil Guitelson with some patches
    made by Alexey L. Voskov. It is licensed under LGPL 2.1.
+4. SDL2_bgi library (SDL2_bgi directory) by Guido Gonzato licensed under
+   Zlib license.
 
 Color Balls I Remastered is a non-commercial preservation and reconstruction
 project based on the original CBalls game (1992) by I. Karpukhin / The Elite Crew.

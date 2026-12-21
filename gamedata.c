@@ -310,16 +310,16 @@ void show_top_five(void)
     cb_rectangle(100, 250, 540, 320);
     cb_rectangle(103, 252, 537, 318);
 
-    cb_outtextxy((640 - textwidth("Color Balls' Top Five")) / 2, 260, "Color Balls' Top Five");
+    cb_outtextxy((640 - cb_textwidth("Color Balls' Top Five")) / 2, 260, "Color Balls' Top Five");
 
     sprintf(buf, "1. %7s  %5u", top_names[0], top_scores[0]);
-    cb_outtextxy((640 - textwidth(buf)) / 2, 280, buf);
+    cb_outtextxy((640 - cb_textwidth(buf)) / 2, 280, buf);
 
     sprintf(buf, "2. %7s  %5u          3. %7s  %5u ", top_names[1], top_scores[1], top_names[2], top_scores[2]);
-    cb_outtextxy((640 - textwidth(buf)) / 2, 290, buf);
+    cb_outtextxy((640 - cb_textwidth(buf)) / 2, 290, buf);
 
     sprintf(buf, "4. %7s  %5u          5. %7s  %5u ", top_names[3], top_scores[3], top_names[4], top_scores[4]);
-    cb_outtextxy((640 - textwidth(buf)) / 2, 300, buf);
+    cb_outtextxy((640 - cb_textwidth(buf)) / 2, 300, buf);
 }
 
 /**
@@ -382,7 +382,7 @@ void show_title_screen(void)
     show_top_five();
     setcolor(CYAN);
     const char *prompt = "Enter your Skill Level (0..9) or  Esc to Quit";
-    cb_outtextxy((640 - textwidth(prompt)) / 2, 330, prompt);
+    cb_outtextxy((640 - cb_textwidth(prompt)) / 2, 330, prompt);
     // Title screen frame
     setcolor(LIGHTGREEN);
     rectangle(0, 0, SCREEN_WIDTH-1, SCREEN_HEIGHT-1);

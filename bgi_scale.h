@@ -10,8 +10,11 @@
 
 #ifdef _WIN32
 #include "bgi_nt.h"
-#else
+#elif defined(__WATCOMC__) && defined(__DOS__)
 #include "bgi_wat.h"
+#else
+#include "bgi_sdl2_bgi.h"
+//#include "bgi_xbgi.h"
 #endif
 
 #define SCREEN_WIDTH 640
@@ -40,7 +43,12 @@ static inline void cb_line(int x1, int y1, int x2, int y2)
 
 static inline void cb_outtextxy(int x, int y, const char *text)
 {
-    outtextxy(x, SCALE_Y(y), text);
+    outtextxy(x, SCALE_Y(y), (char *) text);
+}
+
+static inline int cb_textwidth(const char *text)
+{
+    return textwidth((char *) text);
 }
 
 static inline void cb_fillellipse(int x, int y, int rx, int ry)
