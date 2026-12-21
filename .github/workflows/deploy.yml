@@ -1,0 +1,62 @@
+name: Build and Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch: # Позволяет запускать сборку вручную кнопкой в интерфейсе GitHub
+
+# Права, необходимые для публикации на GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Отменяем предыдущую незавершённую сборку при новом пуше
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: latest
+
+      - name: Build WebAssembly with emcc
+        run: |
+          mkdir -p dist
+          emcc -O2 -Wall -Wextra \
+            engine.c gamedata.c osintf.c render.c bgi_sdl2_bgi.c SDL2_bgi/SDL2_bgi.c \
+            -ISDL2_bgi \
+            -sUSE_SDL=2 \
+            -sASYNCIFY \
+            -sASYNCIFY_STACK_SIZE=65536 \
+            -sALLOW_MEMORY_GROWTH=1 \
+            --shell-file shell.html \
+            -o dist/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

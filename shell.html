@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Color Balls I Remastered</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #111;
+      color: #eee;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #canvas-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: calc(100% - 48px);
+      background-color: #000;
+    }
+    /* Контейнер в полноэкранном режиме занимает весь монитор */
+    #canvas-container:fullscreen {
+      width: 100vw;
+      height: 100vh;
+    }
+    canvas.emscripten {
+      border: 1px solid #444;
+      background-color: #000;
+      aspect-ratio: 4 / 3;
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      max-height: 100%;
+      image-rendering: pixelated;
+      outline: none;
+    }
+    #canvas-container:fullscreen canvas.emscripten {
+      border: none;
+    }
+    #toolbar {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    button {
+      padding: 6px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      background: #2a2a2a;
+      color: #fff;
+      border: 1px solid #555;
+      border-radius: 4px;
+    }
+    button:hover {
+      background: #3a3a3a;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container">
+    <canvas class="emscripten" id="canvas" oncontextmenu="event.preventDefault()" tabindex="0"></canvas>
+  </div>
+  <div id="toolbar">
+    <button id="btn-fullscreen" type="button">Fullscreen</button>
+    <span style="font-size: 13px; color: #aaa;">Controls: Arrows / 4,5,6 / Space / Esc</span>
+  </div>
+
+  <script>
+    var containerEl = document.getElementById('canvas-container');
+    var canvasEl = document.getElementById('canvas');
+    var Module = {
+      canvas: canvasEl,
+      onRuntimeInitialized: function() {
+        canvasEl.focus();
+      }
+    };
+
+    document.getElementById('btn-fullscreen').addEventListener('click', function() {
+      if (!document.fullscreenElement) {
+        containerEl.requestFullscreen().then(function() {
+          canvasEl.focus();
+        }).catch(function(err) {
+          console.error('Fullscreen error:', err);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    });
+  </script>
+  {{{ SCRIPT }}}
+</body>
+</html>

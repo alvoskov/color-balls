@@ -42,8 +42,22 @@ void cb_srand(uint32_t seed)
 void cb_delay_us(unsigned long microseconds)
 {
     if (microseconds == 0) return;
+#ifdef __EMSCRIPTEN__
+    static double next_frame_time = 0.0;
+    double now = emscripten_get_now(); // An exact timestamp in milliseconds (double)
 
-#ifdef _WIN32
+    if (next_frame_time == 0.0 || now - next_frame_time > 100.0) {
+        next_frame_time = now;
+    }
+
+    next_frame_time += (double)microseconds / 1000.0;
+    // Sleep only if we forward the real time at least to 16 ms (1 frame in the case of 60 Hz)
+    if (next_frame_time > now + 16.0) {
+        cb_sdl_refresh();
+        unsigned int sleep_ms = (unsigned int)(next_frame_time - now - 8.0);
+        emscripten_sleep(sleep_ms);
+    }
+#elif defined(_WIN32)
     static LARGE_INTEGER freq = {0};
     if (freq.QuadPart == 0) {
         QueryPerformanceFrequency(&freq);

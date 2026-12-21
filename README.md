@@ -76,3 +76,13 @@ the original author for clarification have been unsuccessful. This project is
 not affiliated with or endorsed by the original author. If you are the original
 author or rights holder, please contact me to discuss the project and
 its licensing.
+
+## Emscripten
+
+    $ cd ~
+    $ git clone https://github.com/emscripten-core/emsdk
+    $ cd emsdk
+    $ ./emsdk install latest
+    $ ./emsdk activate latest
+    $ source ./emsdk_env.sh
+    $ emcc -O2 engine.c gamedata.c osintf.c render.c bgi_sdl2_bgi.c SDL2_bgi/SDL2_bgi.c -ISDL2_bgi -sUSE_SDL=2 -sASYNCIFY -sASYNCIFY_STACK_SIZE=65536 -sALLOW_MEMORY_GROWTH=1 --shell-file shell.html -o cballs.html

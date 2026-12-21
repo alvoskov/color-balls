@@ -1,6 +1,9 @@
 #include "bgi_sdl2_bgi.h"
 #include <stddef.h>
 #include <stdbool.h>
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
 
 #undef setcolor
 #undef setfillstyle
@@ -19,7 +22,9 @@ graph_driver_t cb_initgraph(void)
 
     // The scalable window withput conflicts with the internal viewport SDL2_bgi
     SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "0");
+#ifndef __EMSCRIPTEN__
     setwinoptions("Color Balls I Remastered", -1, -1, SDL_WINDOW_RESIZABLE);
+#endif
 
     initgraph(&drv.gdriver, &drv.gmode, "");
     drv.exitcode = graphresult();
@@ -178,6 +183,30 @@ int cb_readkey(void)
 
     refresh();
 
+#ifdef __EMSCRIPTEN__
+    while (1) {
+        SDL_Event ev;
+        while (SDL_PollEvent(&ev)) {
+            if (ev.type == SDL_WINDOWEVENT) {
+                if (ev.window.event == SDL_WINDOWEVENT_EXPOSED ||
+                    ev.window.event == SDL_WINDOWEVENT_RESIZED ||
+                    ev.window.event == SDL_WINDOWEVENT_SIZE_CHANGED) {
+                    refresh();
+                }
+                continue;
+            }
+            if (ev.type == SDL_KEYDOWN) {
+                int sc = 0;
+                int code = translate_sdl_key(ev.key.keysym, &sc);
+                if (code >= 0) {
+                    pending_scancode = sc;
+                    return code;
+                }
+            }
+        }
+        emscripten_sleep(10);
+    }
+#else
     SDL_Event ev;
     while (SDL_WaitEvent(&ev)) {
         if (ev.type == SDL_QUIT) {
@@ -199,5 +228,6 @@ int cb_readkey(void)
             }
         }
     }
+#endif
     return 0x1B;
 }
