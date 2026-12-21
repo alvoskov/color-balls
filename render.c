@@ -17,6 +17,7 @@ void draw_ball(int x, int y, int color, int border_color)
     setcolor(border_color);
     ellipse(x, sy, 180, 0, 12, 4);   // Horizontal arc: (3 * 48 / 35 = 4.1)
     ellipse(x, sy, 279, 90, 3, 12);  // Vertical arc: (9 * 48 / 35 = 12.3)
+    //ellipse(x, sy,  90, 261,  3, 12); // Mirrored vectical arc
 }
 
 

@@ -234,6 +234,13 @@ void save_highscores(void)
  * 2. https://scifig.ai/blog/okabe-ito-color-palette-hex-codes
  * 3. Wong, B. Points of view: Color blindness. Nat Methods 8, 441 (2011).
  *    https://doi.org/10.1038/nmeth.1618
+ * 4. Machado G.M., Oliveira M.M., Fernandes L.A.F. A Physiologically-based
+ *    Model for Simulation of Color Vision Deficiency. IEEE Transactions on
+ *    Visualization and Computer Graphics, 15(6), 2009, P. 1291-1298
+ * 5. Sharma G., Wu W., Dalal E.N. The CIEDE2000 color-difference formula:
+ *    Implementation notes, supplementary test data, and mathematical
+ *    observations. Color Research & Application, 30(1), 2005, с. 21-30
+ * 6. colorspacious или colour-science for Python.
  *
  * The palette is partially based on Paul Tol's "Vibrant qualitative colour
  * scheme". It was adapted to the black background of the game: white was
@@ -242,6 +249,9 @@ void save_highscores(void)
  *
  * - Teal - Magenta
  * - Blue - Cyan
+ *
+ * The original teal cb_rgb(0, 153, 136) was replaced to a darker one
+ * and the original magenta cb_rgb(238, 51, 119) to the lighter one.
  *
  * For that pairs the decorative lines were made darker to slightly
  * improve contrast.
@@ -256,8 +266,8 @@ void init_ball_pallete(void)
         ball_palette[3].fill_color = cb_rgb(0, 68, 187);   // Blue
         ball_palette[4].fill_color = cb_rgb(51, 187, 238); // Cyan
         ball_palette[5].fill_color = cb_rgb(204, 51, 17);  // Red
-        ball_palette[6].fill_color = cb_rgb(0, 153, 136);  // Teal
-        ball_palette[7].fill_color = cb_rgb(238, 51, 119); // Magenta
+        ball_palette[6].fill_color = cb_rgb(0, 120, 105);  // Teal
+        ball_palette[7].fill_color = cb_rgb(255, 90, 150); // Magenta
 
         ball_palette[0].border_color = DARKGRAY;
         ball_palette[1].border_color = DARKGRAY;
@@ -367,7 +377,7 @@ void show_title_screen(void)
     setcolor(WHITE);
     outtextxy(80, 20, "                 The Elite Crew Present");
     setcolor(DARKGRAY);
-    outtextxy(300, 465, "               Remastered by Alexey L. Voskov");
+    outtextxy(380, 465, "Remastered by Alexey L. Voskov");
     show_color_balls_logo();
     show_top_five();
     setcolor(CYAN);

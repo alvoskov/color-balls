@@ -1,4 +1,4 @@
-# Color Balls I Remasterd
+# Color Balls I Remastered
 
 Color Balls I Remastered is based on a very old cballs.exe DOS game initially
 released by I. Karpukhin / The Elite Crew in 1992. It reproduces the original
