@@ -1,10 +1,18 @@
 # Color Balls I Remastered
 
-Color Balls I Remastered is based on a very old cballs.exe DOS game initially
-released by I. Karpukhin / The Elite Crew in 1992. It reproduces the original
-graphics and game mechanics but has a source code and can be compiled for the
-Windows and DOS32 platforms using either MinGW or Open Watcom compilers. The
-reconstruction was made by three stage remastering of the original cballs.exe:
+Color Balls I Remastered is a preservation and reconstruction project based on
+the original 1992 DOS game CBalls by I. Karpukhin / The Elite Crew. The original
+executable was reverse-engineered to reconstruct its game logic and recover
+a compilable source code representation. The reconstructed code is not the
+original source code and may differ substantially in its internal structure.
+It can be compiled for the Windows and DOS32 platforms using either MinGW or
+Open Watcom compilers.
+
+This non-commercial project aims to preserve the original game's graphics,
+mechanics and spirit while making it playable on modern systems.
+
+The reconstruction was made by three stage remastering of the original
+cballs.exe real mode executable:
 
 1. Disassembling of the original cballs.exe released by The Elite Crew.
 2. Reconstruction of the game logic / possible C source code by means of
@@ -35,3 +43,33 @@ The next extensions and changes were made:
 ## Patches for OpenBGI
 
 ## Building
+
+## Copyright and licensing
+
+The project consists of three parts:
+
+1. The remastered game: engine.c, engine.h, gamedata.c, gamedata.h, render.c,
+   render.h. These files are partially based on the original executable file
+   that was released by I. Karpukin / The Elite Crew.
+2. The harness that makes the game compatible with modern platforms: bgi_nt.c,
+   bgi_nt.h, bgi_wat.c, bgi_wat.h, osintf.c, osintf.h, CMakeLists.txt,
+   Makefile.wat. They were written by Alexey L. Voskov and distributed under
+   the Unlicense license conditions.
+3. OpenBGI library (openbgi directory) by Daniil Guitelson with some patches
+   made by Alexey L. Voskov. It is licensed under LGPL 2.1.
+
+Color Balls I Remastered is a non-commercial preservation and reconstruction
+project based on the original CBalls game (1992) by I. Karpukhin / The Elite Crew.
+
+The original source code was not available. The source code in this repository
+was reconstructed from the original executable and subsequently adapted and
+extended.
+
+The original game's copyright remains with its respective rights holder(s).
+No ownership of the original game or its assets is claimed.
+
+The original licensing status is currently unknown. Attempts to contact
+the original author for clarification have been unsuccessful. This project is
+not affiliated with or endorsed by the original author. If you are the original
+author or rights holder, please contact me to discuss the project and
+its licensing.

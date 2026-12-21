@@ -1,3 +1,10 @@
+/**
+ * @file bgi_wat.h
+ * @brief An implementation of BGI graphic API based on Open Watcom graphic
+ * library (graph.lib and graph.h), also contains wrappers for some conio.h
+ * functions for keybord. Allows to compile the game as a DOS protected mode
+ * application.
+ */
 #ifndef BGI_WATCOM_H
 #define BGI_WATCOM_H
 

@@ -1,3 +1,10 @@
+/**
+ * @file gamedata.h
+ * @brief Contains the global variables that keep the game state, some resources
+ * such as intro, large digits for the current level indication. Also has some
+ * functions that are not the part of the game engine core but are closely
+ * related to these data.
+ */
 #ifndef GAMEDATA_H
 #define GAMEDATA_H
 

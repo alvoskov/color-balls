@@ -1,3 +1,10 @@
+/**
+ * @file bgi_scale.h
+ * @brief Wrappers for some BGI functions that automatically rescale the imput
+ * coordinates from the 640x350 resolution (EGA) to the 640x480 resolution
+ * (VGA). It simplifies the adaptation for modern monitors that have square
+ * pixels.
+ */
 #ifndef BGI_SCALE_H
 #define BGI_SCALE_H
 

@@ -1,3 +1,7 @@
+/**
+ * @file engine.c
+ * @brief Color Balls I Remastered game engine core.
+ */
 #include "gamedata.h"
 #include "render.h"
 #include "bgi_scale.h"
@@ -154,7 +158,10 @@ int can_move(move_direct_t dir, int col, int y)
     return 1;
 }
 
-
+/**
+ * @brief Used to check if the ball triple can be moved to the left
+ * or to the right when left/right arrows are pressed.
+ */
 static inline int can_move_trio(move_direct_t dir, int col, int y)
 {
     return (can_move(dir, col, y) +
@@ -267,10 +274,10 @@ static int find_matches(void)
 {
     // Phase 1: detection and labelling of five different patters
     for (int gy = 2; gy < 20; gy++) {
-        int parity = gy % 2;
+        const int parity = gy % 2;
         for (int gx = 2; gx < 10; gx++) {
-            int val = board[gx][gy];
-            int color = abs(val);
+            const int val = board[gx][gy];
+            const int color = abs(val);
 
             if (val < 200 && color != 0) {
                 // 1. Horizontal line (0 deg)

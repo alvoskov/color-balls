@@ -1,3 +1,8 @@
+/**
+ * @file osintf.h
+ * @brief Some helper functions that may be either OS dependent or replace some
+ * parts of the C standard library.
+ */
 #ifndef OSINTF_H
 #define OSINTF_H
 #include <stdint.h>
